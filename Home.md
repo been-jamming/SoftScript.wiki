@@ -1,3 +1,4 @@
-# SoftScript
+<h1>SoftScript</h1>
 
-SoftScript is a light-weight, portable, and customizable interpreted programming language written in C. SoftScripts allows a user to create extensions in C which, in conjunction with the default standard extension, allow for the compilation of a new interpreter with the programmed features. This makes SoftScript great for programming applications in which special data types, functions, and operations are needed without sacrificing speed as you would when programming them as classes in a higher level programming language such as python. 
+SoftScript is a light-weight, portable, and customizable interpreted programming language written in C. SoftScripts allows a user to create extensions in C which, in conjunction with the default standard extension, allow for the compilation of a new interpreter with the programmed features. This makes SoftScript great for programming applications in which special data types, functions, and operations are needed without sacrificing speed as you would when programming them as classes in a higher level programming language such as python.<br><br>
+<a href = "https://github.com/computergeek314/SoftScript/wiki/Documentation-Home">Click here</a> to visit the documentation and learn how to create extensions for SoftScript.
