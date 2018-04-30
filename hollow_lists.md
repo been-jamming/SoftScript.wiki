@@ -1,2 +1,18 @@
-# Documentation - hollow_lists.c
-
+<h1>Documentation - hollow_lists.c</h1>
+This file handles one of the lowest level data structures in the SoftScript source.<br><br>
+In the code, a "hollow list" is a balanced binary tree indexed by an unsigned integer. In other words, it's an array that uses an amount of memory proportional to the number of elements stored, not to the number of elements it can hold.<br><br>
+<h2>struct hollow_list</h2>
+In <code>hollow_lists.h</code>:<br><br>
+<pre>
+typedef struct hollow_list hollow_list;<br>
+struct hollow_list{
+&#9;unsigned int size;
+&#9;void *value;
+&#9;bool *written;
+&#9;hollow_list *children;
+};
+</pre><br><ul>
+<li><code>unsigned int size</code><br><code>size</code> specifies how many bits are used for the index to the hollow list. A hollow list with a <code>size</code> value of <code>5</code> would be able to store 2^5=32 values. In such a list, all indicies from 0 to 31 would be valid.</li>
+<li><code>void *value</code><br><code>value</code> has a somewhat misleading name. Value stores the value of the <b>0th</b> index of the hollow list. A value of <code>(void *) 0</code> used in the code or <code>NULL</code> represents an empty index. All other indicies are stored as a part of <code>children</code></li>
+<li><code>bool *written</code><br><code>written</code> is a variable which stores which elements of the list <code>children</code> have been written to. In effect, it represents which bits have been used in the index.</li>
+</ul>
