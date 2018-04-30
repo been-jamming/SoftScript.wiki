@@ -17,3 +17,23 @@ struct hollow_list{
 <li><code>bool *written</code><br><code>written</code> is a variable which stores which elements of the list <code>children</code> have been written to. In effect, it represents which bits have been used in the index.</li>
 <li><code>hollow_list *children</code><br><code>children</code> is a list of child hollow lists contained within the hollow list. <code>children[index]</code> will only point to a valid hollow list if <code>written[index] != 0</code>. Each child's <code>size</code> value will be exactly <code>size - 1</code> of the parent except if the parent's <code> size == 0</code>, in which case, <code>children</code> and <code>written</code> will not be valid lists.</li>
 </ul>
+<hr>
+<pre>
+hollow_list hollow_list_create(unsigned int size);
+</pre>
+Creates and returns a hollow list with a <code>size</code> value equal to the <code>size</code> argument.
+<hr>
+<pre>
+void hollow_list_free(hollow_list *l, void (*free_values)(void *));
+</pre>
+Frees the memory associated with a hollow list pointed to by <code>l</code>. The second argument <code>free_values</code> is a function which, when passed a pointer to a value stored in the hollow list, will free the memory at that pointer.
+<hr>
+<pre>
+void *hollow_list_read(hollow_list *l, unsigned int index);
+</pre>
+Returns a pointer to the value stored at index <code>index</code> of the hollow list which is pointed to by <code>l</code>.
+<hr>
+<pre>
+void hollow_list_write(hollow_list *l, unsigned int index, void *value);
+</pre>
+Stores a value pointed to by <code>value</code> at index <code>index</code> of the hollow list which is pointed to by <code>l</code>.
